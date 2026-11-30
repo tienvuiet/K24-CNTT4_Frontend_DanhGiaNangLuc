@@ -120,6 +120,117 @@ body {
   font-weight: 600;
 }
 
+.notice,
+.product-form {
+  margin: 12px 0 0;
+  padding: 16px;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.notice p,
+.form-field p {
+  margin: 0;
+}
+
+.notice .button,
+.field-retry .button {
+  margin-top: 8px;
+}
+
+.error-text {
+  color: #b91c1c;
+}
+
+.form-page {
+  max-width: 640px;
+}
+
+.product-form {
+  display: grid;
+  gap: 16px;
+}
+
+.form-field {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+.form-field label {
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.form-field input,
+.form-field select {
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+}
+
+.form-field [aria-invalid="true"] {
+  border-color: #b91c1c;
+}
+
+.form-field p {
+  font-size: 0.875rem;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.confirm-dialog {
+  width: min(420px, calc(100% - 32px));
+  max-height: calc(100% - 32px);
+  padding: 20px;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  color: inherit;
+  box-shadow: 0 15px 45px rgb(17 24 39 / 20%);
+  overflow-wrap: anywhere;
+}
+
+.confirm-dialog::backdrop {
+  background: rgb(17 24 39 / 45%);
+}
+
+.confirm-dialog h2 {
+  margin: 0;
+  font-size: 1.125rem;
+}
+
+.toast-region {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  left: 16px;
+  display: flex;
+  justify-content: flex-end;
+  pointer-events: none;
+}
+
+.toast {
+  margin: 0;
+  padding: 10px 16px;
+  border: 1px solid #86efac;
+  border-radius: 8px;
+  background: #dcfce7;
+  color: #166534;
+  box-shadow: 0 4px 12px rgb(17 24 39 / 12%);
+  font-weight: 600;
+}
+
 .row-actions {
   display: flex;
   gap: 6px;
