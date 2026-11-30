@@ -1,5 +1,29 @@
-// HOAN_THIEN: dựng bố cục trang và khai báo các route theo đề (Mục 4.1, 4.2, 4.3).
-// Xoá đoạn return bên dưới khi bắt đầu làm bài.
+
+import { Navigate, Route, Routes } from 'react-router-dom';
+import ProductTable from "./components/ProductTable.jsx";
+import sampleProducts from "./data/sample.js";
+const products = [...sampleProducts].reverse();
 export default function App() {
-  return <p>Bắt đầu làm bài tại đây.</p>;
+  return (
+    <>
+      <header className="app-header">HomeChef Admin</header>
+      <Routes>
+        <Route path="/" element={<Navigate to="/products" replace />} />
+        <Route
+          path="/products"
+          element={
+            <main className="products-page">
+              <div className="products-heading">
+                <h1>Sản phẩm</h1>
+                <button className="button" type="button" >
+                  Thêm sản phẩm
+                </button>
+              </div>
+              <ProductTable products={products} />
+            </main>
+          }
+        />
+      </Routes>
+    </>
+  );
 }

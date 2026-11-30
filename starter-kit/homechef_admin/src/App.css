@@ -1,6 +1,168 @@
-/* HOAN_THIEN: viết CSS cho bài làm tại đây (hoặc tách thành nhiều tệp CSS nhỏ). */
+* {
+  box-sizing: border-box;
+}
+
 body {
   margin: 0;
-  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  background: #f3f4f6;
   color: #1f2937;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+.app-header {
+  padding: 14px 24px;
+  background: #b91c1c;
+  color: white;
+  font-weight: 700;
+}
+
+.products-page {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px 16px;
+}
+
+.products-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.page-heading h1 {
+  margin: 0;
+  font-size: 24px;
+}
+
+.button {
+  display: inline-block;
+  padding: 8px 14px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  background: rgb(182, 32, 32);
+  color: whitesmoke;
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.button-primary {
+  border-color: #b91c1c;
+  background: #b91c1c;
+  color: white;
+}
+
+.button-small {
+  padding: 3px 10px;
+  font-size: 13px;
+}
+
+.button-danger-outline {
+  border-color: #fca5a5;
+  color: #b91c1c;
+}
+
+.product-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  overflow: hidden;
+  border-radius: 8px;
+  background: white;
+}
+
+.product-table th,
+.product-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid #e5e7eb;
+  text-align: left;
+  font-size: 14px;
+
+}
+
+.product-table th {
+  background: #f9fafb;
+}
+
+.status {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.status--active {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.status--inactive {
+  background: #e5e7eb;
+  color: #4b5563;
+}
+
+
+.error-text {
+  color: #b91c1c;
+}
+.out-of-stock{
+  color: #e94444;
+  font-weight: 800;
+}
+
+
+.row-actions{
+  display: flex;
+  gap: 10px;
+}
+.edit{
+  background-color: white;
+  border-radius: 20%;
+}
+.delete{
+  color: red;
+  border-color: red;
+  background-color: white;
+  border-radius: 20%;
+}
+@media (width < 768px) {
+  .product-table,
+  .product-table tbody {
+    display: block;
+
+  }
+
+  .product-table thead {
+    width: 1px;
+    height: 1px;
+  }
+
+  .product-table tbody tr {
+    display: block;
+    margin-bottom: 12px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    background: white;
+    box-shadow: 0 1px 2px rgb(17 24 39 / 10%);
+  }
+
+  .product-table td {
+    display: flex;
+    align-items: start;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 6px 0;
+    border: 0;
+    text-align: right;
+  }
+
+
+
 }
