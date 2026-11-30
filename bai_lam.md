@@ -1,7 +1,7 @@
 # BÀI LÀM – ĐÁNH GIÁ NĂNG LỰC FRONTEND (K24)
 
 - **Mã đề:** 04
-- **Họ tên:** Chưa cung cấp
+- **Họ tên:** Vũ Việt Tiến
 - **Lớp:** K24-CNTT4
 - **Link repository:** [K24-CNTT4_Frontend_DanhGiaNangLuc](https://github.com/tienvuiet/K24-CNTT4_Frontend_DanhGiaNangLuc)
 - **Hệ điều hành (Windows/macOS):** Windows
@@ -80,8 +80,30 @@ Hai request chạy đồng thời. Request `dao` trả về trước, nhưng req
 
 | Lần | Câu lệnh chính gửi cho AI | Đoạn mã hoặc ý AI đưa ra (file) | Quyết định (giữ/sửa/loại bỏ) | Lý do | Bằng chứng kiểm chứng (chạy thử gì, kết quả) |
 |---|---|---|---|---|---|
-| 1 | Viết debounce 450 ms và đồng bộ từ khoá, bộ lọc, trang với URL. | Hẹn giờ và dọn timer trong `useDebounce.js`. Đọc và ghi bộ lọc bằng `useSearchParams` trong `useProductFilters.js`. | Giữ | Chỉ gửi từ khoá khi gõ xong. URL lưu đủ trạng thái để mở lại và dùng Back/Forward. | Gõ liên tiếp `n`, `no`, `noi`. Network chỉ ghi một GET tìm kiếm với `q=noi` sau lần gõ cuối. Mở URL có sẵn và dùng Back/Forward, các ô lọc và số trang khớp URL. |
-| 2 | Rà soát hook tìm kiếm khi gõ `noi` rồi `dao` trên API chậm và sửa lỗi ghi đè. | Dùng `AbortController` trong `useProductSearch.js` và huỷ request cũ ở hàm dọn dẹp của `useEffect`. | Sửa | Em thêm kiểm tra `signal.aborted` trước khi cập nhật dữ liệu hoặc lỗi để request đã huỷ không đổi giao diện. | Chạy `npm run api:cham`, gõ `noi`, chờ GET bắt đầu rồi đổi sang `dao`. Chrome ghi `net::ERR_ABORTED` cho request `noi` và bảng vẫn hiện kết quả `dao` sau 2,5 giây. |
+| 1 | Giúp em đợi 450 ms sau khi ngừng gõ rồi mới tìm. Đồng bộ từ khoá, bộ lọc và trang với URL. | Đặt bộ hẹn giờ trong `useDebounce.js` và lưu bộ lọc vào URL trong `useProductFilters.js`. | Giữ | Em muốn giảm số lần gọi API và khôi phục đúng bộ lọc khi quay lại. | Em gõ nhanh `noi`, tab Network chỉ hiện một GET tìm kiếm. Bấm Back/Forward, từ khoá, bộ lọc và trang đều khớp URL. |
+| 2 | Vì sao em đổi từ `noi` sang `dao` mà bảng lại hiện nồi? Giúp em sửa lỗi này. | Dùng `AbortController` để huỷ request cũ trong `useProductSearch.js`. | Sửa | Em thêm bước kiểm tra `signal.aborted` để request đã huỷ không cập nhật bảng. | Em chạy `npm run api:cham`, gõ `noi` rồi đổi sang `dao` khi request đầu còn chờ. Chrome báo request `noi` bị huỷ và bảng vẫn hiện kết quả `dao`. |
+
+Hai prompt dưới đây được viết lại theo nội dung em đã trao đổi với AI ở Pha 2.
+
+#### Lần 1 — Tìm kiếm, lọc và đồng bộ URL
+
+**Prompt gửi AI**
+
+> Em đã có trang danh sách sản phẩm gọi API. Bạn giúp em bổ sung tìm kiếm theo tên hoặc SKU và tự viết hook debounce để chỉ gửi request sau khi người dùng ngừng gõ 450 ms. Dùng `useSearchParams` để lưu `q`, `category`, `status` và `page` trên URL. Khi đổi từ khoá hoặc bộ lọc, đưa danh sách về trang 1. Khi mở URL trực tiếp hoặc dùng Back/Forward, ô tìm kiếm, bộ lọc và trang hiện tại phải khớp với URL.
+
+- **Gợi ý của AI.** Dùng `src/hooks/useDebounce.js` để đặt hẹn giờ và xoá timer cũ khi người dùng gõ tiếp. Đọc và cập nhật tham số URL trong `src/hooks/useProductFilters.js`.
+- **Quyết định — Giữ.** Em giữ cách này để giảm số lần gọi API khi gõ liên tục và khôi phục được bộ lọc khi quay lại.
+- **Kiểm chứng.** Em gõ nhanh `n`, `no`, `noi`. Tab Network chỉ ghi một request tìm kiếm với `q=noi`. Em mở URL có sẵn từ khoá, bộ lọc và số trang rồi dùng Back/Forward. Các ô, số trang và danh sách đều khớp với URL.
+
+#### Lần 2 — Sửa lỗi kết quả tìm kiếm bị ghi đè
+
+**Prompt gửi AI**
+
+> Khi chạy `npm run api:cham`, em gõ `noi`, chờ request bắt đầu rồi đổi sang `dao`. Bảng hiện kết quả dao trước, sau đó lại hiện nồi dù ô tìm kiếm vẫn là `dao`. Bạn giải thích vì sao hook gốc gặp lỗi và giúp em viết bản sửa trong `src/hooks/useProductSearch.js`. Giữ nguyên file hook gốc. Dùng `AbortController` để huỷ request cũ khi tham số đổi và giữ các trạng thái đang tải, lỗi và rỗng.
+
+- **Gợi ý của AI.** Truyền `signal` vào Axios và gọi `abort()` khi dọn dẹp `useEffect`. Ở hook gốc, request `noi` trả về sau và ghi đè kết quả `dao`.
+- **Quyết định — Sửa.** Em dùng bản có thêm kiểm tra `signal.aborted` trước khi cập nhật dữ liệu hoặc lỗi để request đã huỷ không đổi giao diện.
+- **Kiểm chứng.** Em lặp lại thao tác `noi` rồi `dao` trên API chậm. Chrome báo `net::ERR_ABORTED` cho request `noi`. Sau 2,5 giây, bảng vẫn hiển thị kết quả `dao`.
 
 ## Ghi chú (không tính điểm)
 
