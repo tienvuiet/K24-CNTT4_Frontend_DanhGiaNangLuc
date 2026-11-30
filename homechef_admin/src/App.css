@@ -183,6 +183,26 @@ body {
   font-size: 0.875rem;
 }
 
+.product-filters {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr);
+  gap: 12px;
+  margin: 12px 0;
+  padding: 12px;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  margin-top: 16px;
+  font-variant-numeric: tabular-nums;
+}
+
 .form-actions {
   display: flex;
   justify-content: flex-end;
@@ -237,6 +257,10 @@ body {
 }
 
 @media (width < 768px) {
+  .product-filters {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   .product-table,
   .product-table tbody {
     display: block;
