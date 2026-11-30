@@ -1,8 +1,9 @@
-
 import { Navigate, Route, Routes } from 'react-router-dom';
-import ProductTable from "./components/ProductTable.jsx";
-import sampleProducts from "./data/sample.js";
+import ProductTable from './components/ProductTable.jsx';
+import sampleProducts, { categoryNames } from './data/sample.js';
+
 const products = [...sampleProducts].reverse();
+
 export default function App() {
   return (
     <>
@@ -15,11 +16,11 @@ export default function App() {
             <main className="products-page">
               <div className="products-heading">
                 <h1>Sản phẩm</h1>
-                <button className="button" type="button" >
+                <button className="button button-primary" type="button" data-testid="add-button">
                   Thêm sản phẩm
                 </button>
               </div>
-              <ProductTable products={products} />
+              <ProductTable products={products} categoryNames={categoryNames} />
             </main>
           }
         />
